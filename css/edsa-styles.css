@@ -2129,8 +2129,8 @@ main {
     .eco-prog-title span { color:var(--primary-color); }
     .eco-prog-sub { max-width:360px; font-size:16px; color:#222; margin:0; }
     .eco-prog-tag { border-left:1px solid #2b2b2b; padding-left:24px; font-family:'Sono',monospace; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#2b2b2b; max-width:260px; }
-    .eco-prog-wrap { position:relative; margin-top:40px; }
-    .eco-prog-track { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding:0 24px 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+    .eco-prog-wrap { position:relative; margin-top:26px; }
+    .eco-prog-track { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding:14px 24px 26px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
     .eco-prog-track::-webkit-scrollbar { display:none; }
     .eco-card { text-decoration:none; transition:transform .35s ease, box-shadow .35s ease; position:relative; flex:0 0 250px; height:470px; border-radius:2px; overflow:hidden; scroll-snap-align:start; display:flex; flex-direction:column; }
     .eco-card.dark { background:var(--primary-color); color:#fff; }
@@ -2168,3 +2168,21 @@ main {
         .eco-card { flex-basis:78%; height:450px; }
         .eco-prog-arrow { width:42px; height:42px; font-size:17px; }
     }
+
+/* ECO Programs: layout rapi untuk section dengan 4 kartu (tambahkan class "eco-prog-fit" di <section>).
+   Desktop: kartu rata & terpusat, tanpa panah/titik. Tablet & HP: tetap bisa digeser, panah muncul. */
+@media (min-width:992px) {
+    .eco-prog-fit .eco-prog-track { max-width:1140px; margin:0 auto; padding:14px 12px 26px; overflow:visible; scroll-snap-type:none; }
+    .eco-prog-fit .eco-card { flex:1 1 0; min-width:0; }
+    .eco-prog-fit .eco-prog-arrow,
+    .eco-prog-fit .eco-prog-dots { display:none; }
+}
+
+/* Section dengan 6 kartu (class "eco-prog-fit6"): sama seperti di atas, tapi aktif mulai layar >= 1200px.
+   Di bawah itu kartu tetap bisa digeser dan panah muncul. */
+@media (min-width:1200px) {
+    .eco-prog-fit6 .eco-prog-track { max-width:1320px; margin:0 auto; padding:14px 12px 26px; overflow:visible; scroll-snap-type:none; }
+    .eco-prog-fit6 .eco-card { flex:1 1 0; min-width:0; }
+    .eco-prog-fit6 .eco-prog-arrow,
+    .eco-prog-fit6 .eco-prog-dots { display:none; }
+}
